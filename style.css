@@ -1,0 +1,451 @@
+
+/* =====================================
+   LUNÉA - DETALLES Y REGALOS
+   Diseño nostálgico, vintage y elegante
+===================================== */
+
+/* TIPOGRAFÍAS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* PALETA DE COLORES */
+:root {
+    --azul: #7893ad;
+    --azul-oscuro: #263e59;
+    --azul-claro: #dce6ee;
+    --crema: #f7f1e8;
+    --papel: #fffdf9;
+    --rosa: #ead7d3;
+    --texto: #35465a;
+}
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+/* ENCABEZADO */
+.hero {
+    min-height: 390px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #c8d5e1;
+}
+
+.hero-imagen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 253, 249, .06);
+}
+
+.hero-contenido {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 50px 20px;
+    max-width: 700px;
+    color: var(--azul-oscuro);
+}
+
+.etiqueta,
+.mini-titulo {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    color: var(--azul);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(4rem, 10vw, 7rem);
+    line-height: 1;
+    margin: 8px 0 0;
+    font-weight: 500;
+    letter-spacing: .02em;
+}
+
+.subtitulo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    letter-spacing: .22em;
+    margin: 8px 0;
+}
+
+.frase {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    margin: 12px 0 24px;
+}
+
+/* BOTONES */
+.boton-principal,
+.boton-whatsapp {
+    display: inline-block;
+    background: var(--azul-oscuro);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 3px;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    transition: .25s ease;
+}
+
+.boton-principal:hover,
+.boton-whatsapp:hover {
+    background: var(--azul);
+    transform: translateY(-2px);
+}
+
+/* MENÚ DE NAVEGACIÓN */
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    padding: 16px;
+    background: rgba(38, 62, 89, .97);
+}
+
+.menu a {
+    color: #fffdf9;
+    text-decoration: none;
+    font-size: .88rem;
+    letter-spacing: .08em;
+    transition: color .2s;
+}
+
+.menu a:hover {
+    color: #d9c5bd;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+/* SECCIONES */
+.bienvenida,
+.seccion,
+.contacto {
+    margin: 34px 0;
+    padding: clamp(28px, 5vw, 58px);
+    background: var(--papel);
+    border: 1px solid rgba(120, 147, 173, .18);
+    box-shadow: 0 12px 35px rgba(49, 63, 78, .06);
+}
+
+/* NOSOTROS */
+.bienvenida {
+    text-align: center;
+    max-width: 850px;
+    margin: 42px auto;
+    border-radius: 4px 34px 4px 34px;
+}
+
+h2,
+h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--azul-oscuro);
+    font-weight: 500;
+}
+
+.bienvenida h2,
+.encabezado-seccion h2,
+.contacto h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 5px 0 15px;
+}
+
+.bienvenida > p:not(.mini-titulo) {
+    max-width: 690px;
+    margin: 0 auto;
+}
+
+.adorno {
+    display: block;
+    color: var(--azul);
+    letter-spacing: .5em;
+    margin-top: 22px;
+}
+
+/* ENCABEZADOS DE SECCIONES */
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.encabezado-seccion > p:last-child {
+    margin-top: 0;
+}
+
+/* PRODUCTOS */
+.rejilla-productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-producto {
+    background: #fff;
+    padding: 12px 12px 22px;
+    box-shadow: 0 9px 24px rgba(39, 56, 74, .12);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.tarjeta-producto:nth-child(1) {
+    transform: rotate(-1deg);
+}
+
+.tarjeta-producto:nth-child(2) {
+    transform: rotate(1deg);
+}
+
+.tarjeta-producto:nth-child(3) {
+    transform: rotate(-.5deg);
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-7px) rotate(0);
+    box-shadow: 0 15px 30px rgba(39, 56, 74, .16);
+}
+
+.marco-foto {
+    height: 245px;
+    overflow: hidden;
+    background: var(--azul-claro);
+}
+
+.marco-foto img,
+.tarjeta-servicio img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.tarjeta-producto:hover .marco-foto img,
+.tarjeta-servicio:hover img {
+    transform: scale(1.04);
+}
+
+.texto-tarjeta {
+    position: relative;
+    text-align: center;
+    padding: 15px 10px 0;
+}
+
+.numero {
+    color: var(--azul);
+    font-size: .72rem;
+    letter-spacing: .18em;
+}
+
+.texto-tarjeta h3,
+.tarjeta-servicio h3 {
+    font-size: 1.35rem;
+    margin: 4px 0 8px;
+}
+
+.texto-tarjeta p,
+.tarjeta-servicio p {
+    font-size: .92rem;
+    margin: 0;
+}
+
+/* SERVICIOS */
+.servicios {
+    background: #edf1f3;
+}
+
+.rejilla-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-servicio {
+    background: var(--papel);
+    overflow: hidden;
+    border-radius: 3px 22px 3px 22px;
+    box-shadow: 0 8px 22px rgba(39, 56, 74, .08);
+    transition: transform .25s ease;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta-servicio img {
+    height: 190px;
+}
+
+.tarjeta-servicio div {
+    padding: 18px 20px 22px;
+    text-align: center;
+}
+
+/* CONTACTO */
+.contacto {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 35px;
+    align-items: center;
+    border-radius: 34px 4px 34px 4px;
+    background: #e4ebf0;
+}
+
+.contacto-texto small {
+    display: block;
+    margin-top: 12px;
+    font-size: .75rem;
+    color: #63758a;
+}
+
+.contacto-decoracion {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--papel);
+    border: 1px solid #d5dfe7;
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    box-shadow: 8px 8px 0 #c7d5e0;
+}
+
+.luna {
+    font-size: 5rem;
+    line-height: 1.2;
+    color: var(--azul);
+}
+
+.estrellas {
+    color: var(--azul);
+    letter-spacing: .4em;
+}
+
+.contacto-decoracion p {
+    font-size: 1.3rem;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background: var(--azul-oscuro);
+    color: #f8f2e9;
+    padding: 28px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 25px;
+    font-size: .82rem;
+}
+
+footer p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+footer a {
+    color: #f8f2e9;
+    text-decoration: none;
+}
+
+/* ADAPTACIÓN A TABLETAS */
+@media (max-width: 800px) {
+    .rejilla-productos,
+    .rejilla-servicios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contacto {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto-decoracion {
+        min-height: 180px;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 560px) {
+    .hero {
+        min-height: 320px;
+    }
+
+    .hero-contenido {
+        padding: 40px 16px;
+    }
+
+    .etiqueta {
+        font-size: .6rem;
+        letter-spacing: .13em;
+    }
+
+    .menu {
+        gap: 8px 18px;
+        padding: 13px 8px;
+    }
+
+    .menu a {
+        font-size: .78rem;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .bienvenida,
+    .seccion,
+    .contacto {
+        padding: 25px 18px;
+        margin: 22px 0;
+    }
+
+    .rejilla-productos,
+    .rejilla-servicios {
+        grid-template-columns: 1fr;
+    }
+
+    .marco-foto {
+        height: 250px;
+    }
+
+    .tarjeta-servicio img {
+        height: 210px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
